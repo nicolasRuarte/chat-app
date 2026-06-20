@@ -1,7 +1,6 @@
 package main
 
 import (
-	"database/sql"
 	"fmt"
 	"log"
 	"net/http"
@@ -18,41 +17,18 @@ type User struct {
 	Password string
 }
 
-func InitializeDB () (*sql.DB, error) {
-	db, err := sql.Open("sqlite3", "test.db")
-	if err != nil {
-		return nil, err
-	}
-
-	_, err = db.Exec(`
-	CREATE TABLE IF NOT EXISTS User (
-		id INT PRIMARY KEY,
-		username TEXT,
-		email TEXT,
-		password TEXT
-	);
-	`)
-	if err != nil {
-		return nil, err
-	}
-
-	return db, nil
-}
-
-func handler(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("<h1>Hola</h1>"))
-}
-
 func main () {
-	_, err := InitializeDB()
+	err := InitializeDB()
 	if err != nil {
 		log.Fatal(err)
 	}
+	fmt.Println("Base de datos inicializada")
 
-	http.HandleFunc("/", handler)
-	http.HandleFunc("/user/create", createUserHandler)
-
-	http.ListenAndServe(":8080", nil)
+	http.HandleFunc("/", HomepageHandler)
+	http.HandleFunc("/user/create", CreateUserHandler)
+	http.HandleFunc("/signup", SignUpHandler)
+	http.HandleFunc("/signin", signInHandler)
 
 	fmt.Println("Servidor levantado en puerto 8080")
+	http.ListenAndServe(":8080", nil)
 }
