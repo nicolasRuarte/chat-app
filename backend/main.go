@@ -29,6 +29,11 @@ func main () {
 	http.HandleFunc("/signup", SignUpHandler)
 	http.HandleFunc("/signin", signInHandler)
 
+	//Websockets
+	http.HandleFunc("/ws", HandleWebsockets)
+	http.HandleFunc("/chat", HandleChatPage)
+	http.HandleFunc("/chat-messages", HandleChatMessages)
+
 	fmt.Println("Servidor levantado en puerto 8080")
 	http.ListenAndServe(":8080", nil)
 }

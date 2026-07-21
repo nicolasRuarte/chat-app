@@ -19,7 +19,7 @@ func HomepageHandler(writer http.ResponseWriter, r *http.Request) {
 		writer.Write([]byte("Error al renderizar página"))
 	}
 
-	writer.Write([]byte(html))
+	writer.Write(html)
 }
 
 func SignUpHandler(writer http.ResponseWriter, r *http.Request) {
@@ -100,3 +100,43 @@ func CreateUserHandler (writer http.ResponseWriter, r *http.Request) {
 		writer.Write([]byte("Error al crear usuario"))
 	}
 }
+
+func HandleChatPage (writer http.ResponseWriter, r *http.Request) {
+	if r.Method != "GET" {
+		writer.WriteHeader(405)
+		return
+	}
+
+	html, err := renderChatroom()
+	if err != nil {
+		return
+	}
+
+	writer.WriteHeader(200)
+	writer.Write(html)
+}
+
+// Websockets
+
+//func HandleWebsockets (writer http.ResponseWriter, r *http.Request) {
+//	connection, err := upgrader.Upgrade(writer, r, nil)
+//	if err != nil {
+//		fmt.Println("Error: ", err)
+//		return
+//	}
+//	defer connection.Close()
+//
+//	for {
+//		messageType, data, err := connection.ReadMessage()
+//		if err != nil {
+//			fmt.Println("Error: ", err)
+//			return
+//		}
+//		fmt.Println("Data recibida: ", string(data))
+//
+//		if err := connection.WriteMessage(messageType, data); err != nil {
+//			fmt.Println("Error: ", err)
+//			return
+//		}
+//	}
+//}
